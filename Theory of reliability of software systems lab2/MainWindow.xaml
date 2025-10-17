@@ -1,0 +1,40 @@
+﻿<Window x:Class="KrWpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="Kr(t) — готовність та ризик" Height="650" Width="1000">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <Button x:Name="ComputeButton" Content="Обчислити і Побудувати" Padding="10,6" Margin="0,0,8,0" Click="ComputeButton_Click"/>
+            <TextBlock VerticalAlignment="Center" Text="Крок t = 100, t від 0 до 900" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="ReportTextBox"
+                     Grid.Column="0"
+                     FontFamily="Consolas"
+                     FontSize="13"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     IsReadOnly="True"
+                     AcceptsReturn="True" />
+
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+            <!-- Графік OxyPlot -->
+            <oxy:PlotView x:Name="PlotView" Grid.Column="2" />
+        </Grid>
+    </Grid>
+</Window>
